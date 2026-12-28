@@ -117,9 +117,9 @@ try { setTema(localStorage.getItem('tema') || 'dark'); } catch (e) { setTema('da
     <h2><span>gallery</span></h2>
     <div id="slide" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">
-          <div class="carousel-item active"><img src="for%20gallery/1.jpeg" class="d-block w-100 galeri" alt="Galeri 1"></div>
-          <div class="carousel-item"><img src="for%20gallery/2.jpeg" class="d-block w-100 galeri" alt="Galeri 2"></div>
-          <div class="carousel-item"><img src="for%20gallery/3.jpeg" class="d-block w-100 galeri" alt="Galeri 3"></div>
+          <div class="carousel-item active"><img src="for%20gallery/galery1.jpeg" class="d-block w-100 galeri" alt="Galeri 1"></div>
+          <div class="carousel-item"><img src="for%20gallery/galery2.jpeg" class="d-block w-100 galeri" alt="Galeri 2"></div>
+          <div class="carousel-item"><img src="for%20gallery/galery3.jpeg" class="d-block w-100 galeri" alt="Galeri 3"></div>
       </div>
       <button class="carousel-control-prev" data-bs-target="#slide" data-bs-slide="prev" aria-label="Sebelumnya"><span class="carousel-control-prev-icon"></span></button>
       <button class="carousel-control-next" data-bs-target="#slide" data-bs-slide="next" aria-label="Berikutnya"><span class="carousel-control-next-icon"></span></button>
