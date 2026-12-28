@@ -1,5 +1,3 @@
-<!-- Potongan untuk article.php: ganti bagian pencarian dan tabel.
-     Tombol "Tambah Article" dan modal tambahnya biarkan seperti semula. -->
 <div class="row justify-content-end mb-3">
     <div class="col-md-6">
         <div class="input-group">
