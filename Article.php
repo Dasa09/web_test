@@ -4,6 +4,12 @@
             <i class="bi bi-plus-lg"></i> Tambah Article
         </button>
         <div class="input-group w-auto">
+            <select id="urut" class="form-select">
+                <option value="baru">Terbaru</option>
+                <option value="lama">Terlama</option>
+                <option value="az">Judul A-Z</option>
+                <option value="za">Judul Z-A</option>
+            </select>
             <input type="text" id="search" class="form-control" placeholder="Cari artikel...">
             <button type="button" id="tombol-cari" class="btn btn-outline-secondary" title="Cari">
                 <i class="bi bi-search"></i>
@@ -65,7 +71,7 @@
         $.ajax({
             url: "article_search.php",
             type: "POST",
-            data: { keyword: keyword },
+            data: { keyword: keyword, urut: $("#urut").val() },
             success: function (data) {
                 $("#hasil").html(data);
             },
@@ -79,6 +85,10 @@
 
     $("#search").on("keyup", function () {
         muatData($(this).val());
+    });
+
+    $("#urut").on("change", function () {
+        muatData($("#search").val());
     });
 
     $("#tombol-cari").on("click", function () {

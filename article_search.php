@@ -1,11 +1,23 @@
 <?php
+session_start();
+if (!isset($_SESSION['username'])) {
+    http_response_code(403);
+    exit;
+}
 include "koneksi.php";
 ?>
 <?php
                 $cari = "%" . ($_POST['keyword'] ?? '') . "%";
+                $pilihan = [
+                    'baru' => 'tanggal DESC',
+                    'lama' => 'tanggal ASC',
+                    'az'   => 'judul ASC',
+                    'za'   => 'judul DESC',
+                ];
+                $urut = $pilihan[$_POST['urut'] ?? 'baru'] ?? $pilihan['baru'];
                 $stmt = $conn->prepare("SELECT * FROM article
                     WHERE judul LIKE ? OR isi LIKE ? OR tanggal LIKE ? OR username LIKE ?
-                    ORDER BY tanggal DESC");
+                    ORDER BY $urut");
                 $stmt->bind_param("ssss", $cari, $cari, $cari, $cari);
                 $stmt->execute();
                 $hasil = $stmt->get_result();
@@ -34,7 +46,6 @@ include "koneksi.php";
                         <a href="#" title="edit" class="badge rounded-pill text-bg-success" data-bs-toggle="modal" data-bs-target="#modalEdit<?= $id ?>"><i class="bi bi-pencil"></i></a>
                         <a href="#" title="delete" class="badge rounded-pill text-bg-danger" data-bs-toggle="modal" data-bs-target="#modalHapus<?= $id ?>"><i class="bi bi-x-circle"></i></a>
 
-                        <!-- Modal Edit -->
                         <div class="modal fade" id="modalEdit<?= $id ?>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog">
                                 <div class="modal-content">
@@ -74,7 +85,6 @@ include "koneksi.php";
                             </div>
                         </div>
 
-                        <!-- Modal Hapus -->
                         <div class="modal fade" id="modalHapus<?= $id ?>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog">
                                 <div class="modal-content">
