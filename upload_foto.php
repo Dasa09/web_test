@@ -11,7 +11,6 @@ function upload_foto($File){
 
     $Allowed = array('jpg', 'png', 'gif', 'jpeg');
 
-    // maksimal 500 KB
     if ($File['error'] !== UPLOAD_ERR_OK || $FileSize > 500000) {
         $hasil['message'] = "File gagal diupload atau terlalu besar, maksimal 500KB.";
         return $hasil;
@@ -24,7 +23,6 @@ function upload_foto($File){
 
     $NewName = date("YmdHis") . '.' . $FileExt;
 
-    // buat folder img kalau belum ada
     if (!is_dir("img")) {
         mkdir("img");
     }

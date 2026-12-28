@@ -3,14 +3,12 @@ $nama = 'Dasa Okta Baskara Ramadhana';
 $nim  = 'A11.2025.16182';
 
 date_default_timezone_set('Asia/Jakarta');
-// Artikel diambil dari database
 require 'koneksi.php';
 $artikel = [];
 $hasil = mysqli_query($conn, "SELECT judul, isi, gambar FROM article ORDER BY tanggal DESC, id DESC");
 while ($r = mysqli_fetch_assoc($hasil)) {
   $artikel[] = [$r['judul'], $r['isi'], $r['gambar'] ? 'img/' . $r['gambar'] : ''];
 }
-// GANTI: isi jadwal kuliahmu
 $jadwal = [
   'SENIN' => [
     'Sistem Operasi<br>09.30-12.00 | H.5.11',
@@ -39,7 +37,6 @@ function tampilArtikel($daftar) {
   if (!$daftar) echo "<p class='text-center w-100'>Artikel tidak ditemukan</p>";
 }
 
-// Permintaan dari AJAX: kirim hanya kartu yang cocok
 if (isset($_POST['keyword'])) {
   $kata = trim($_POST['keyword']);
   tampilArtikel(array_filter($artikel, fn($a) => $kata === '' || stripos($a[0] . ' ' . $a[1], $kata) !== false));

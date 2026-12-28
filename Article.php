@@ -31,8 +31,6 @@
             <tbody id="hasil"></tbody>
         </table>
     </div>
-
-    <!-- Modal Tambah Article -->
     <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -98,8 +96,6 @@
 
 <?php
 include "upload_foto.php";
-
-// simpan (tambah / edit)
 if (isset($_POST['simpan'])) {
     $judul = $_POST['judul'];
     $isi = $_POST['isi'];
@@ -147,7 +143,6 @@ if (isset($_POST['simpan'])) {
     $stmt->close();
 }
 
-// hapus
 if (isset($_POST['hapus'])) {
     $id = (int) $_POST['id'];
     $gambar = basename($_POST['gambar']);

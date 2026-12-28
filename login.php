@@ -3,7 +3,6 @@ session_start();
 require 'koneksi.php';
 $error = '';
 
-// buat tabel user dan akun admin kalau belum ada
 $conn->query("CREATE TABLE IF NOT EXISTS user (
     username VARCHAR(50) PRIMARY KEY,
     password VARCHAR(255) NOT NULL

@@ -1,10 +1,9 @@
-/* Latar GIF + kartu kaca (dari login), layout VS Code (dari index) */
+
 body { background: center / cover fixed no-repeat; min-height: 100vh; }
 
-/* GIF per halaman. Kalau filenya belum ada, dipakai Background.gif */
-body { background-image: url('img/bg2.gif'); }                       /* index */
-body:has(.login-card)  { background-image: url('img/bg1.gif'); }    /* login */
-body:has(.panel-admin) { background-image: url('img/bg3.gif'); }    /* admin */
+body { background-image: url('img/bg2.gif'); }                       
+body:has(.login-card)  { background-image: url('img/bg1.gif'); }    
+body:has(.panel-admin) { background-image: url('img/bg3.gif'); }    
 
 :root { --kaca: rgba(255,255,255,.8); --garis: rgba(255,255,255,.6); }
 [data-bs-theme="dark"] { --kaca: rgba(20,22,28,.72); --garis: rgba(255,255,255,.18); }
@@ -15,7 +14,6 @@ body:has(.panel-admin) { background-image: url('img/bg3.gif'); }    /* admin */
   border-radius: 0;
   backdrop-filter: blur(8px);
 }
-/* tanpa blur: di dalamnya ada modal */
 .panel-admin { background-color: var(--kaca); border: 1px solid var(--garis); }
 
 .vs-card .card-header, .vs-card .card-footer { background: transparent; }
@@ -36,10 +34,7 @@ section { scroll-margin-top: 4rem; }
 @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap');
 
 * { font-family: 'Source Code Pro', monospace !important; }
-/* warna kepala jadwal */
 .text-bg-danger { background-color: #6f42c1 !important; }
-
-/* warna tombol Login dan Light */
 .btn-danger {
   --bs-btn-bg: #6f42c1;
   --bs-btn-border-color: #6f42c1;
